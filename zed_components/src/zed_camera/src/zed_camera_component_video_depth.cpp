@@ -85,7 +85,8 @@ void ZedCamera::initVideoDepthPublishers()
   // ----> Camera publishers
   //auto qos = mQos.get_rmw_qos_profile();
   // Using SensorDataQoS for image topics
-  rclcpp::QoS qos = rclcpp::SensorDataQoS().keep_last(1);
+  rmw_qos_profile_t qos = rmw_qos_profile_sensor_data;
+  qos.depth = 1;
 
   // Camera publishers
   if (_nitrosDisabled) {
