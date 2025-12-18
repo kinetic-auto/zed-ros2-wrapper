@@ -152,7 +152,10 @@ void ZedCameraOne::initVideoPublishers()
   // <---- Advertised topics
 
   // ----> Create publishers
-  auto qos = _qos.get_rmw_qos_profile();
+  //auto qos = _qos.get_rmw_qos_profile(); 
+  // Using SensorDataQoS for image topics
+  rclcpp::QoS qos = rclcpp::SensorDataQoS().keep_last(1);
+
 
   // Publishers logging
   auto log_cam_pub = [&](const auto & pub) {

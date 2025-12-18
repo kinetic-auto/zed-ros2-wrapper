@@ -83,7 +83,9 @@ void ZedCamera::initVideoDepthPublishers()
   mRoiMaskTopic = get_node_topics_interface()->resolve_topic_name(mRoiMaskTopic);
 
   // ----> Camera publishers
-  auto qos = mQos.get_rmw_qos_profile();
+  //auto qos = mQos.get_rmw_qos_profile();
+  // Using SensorDataQoS for image topics
+  rclcpp::QoS qos = rclcpp::SensorDataQoS().keep_last(1);
 
   // Camera publishers
   if (_nitrosDisabled) {
